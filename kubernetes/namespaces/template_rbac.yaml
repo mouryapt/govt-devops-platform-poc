@@ -1,0 +1,32 @@
+---
+# RBAC template for project team namespace
+# Variables: ${PROJECT}, ${TEAM}, ${ENVIRONMENT}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ${TEAM}-developer
+  namespace: ${PROJECT}-${ENVIRONMENT}
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "pods/exec", "services", "configmaps", "endpoints"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets", "statefulsets"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ${TEAM}-developer-binding
+  namespace: ${PROJECT}-${ENVIRONMENT}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: ${TEAM}-developer
+subjects:
+  - kind: Group
+    name: github-org:${TEAM}
+    apiGroup: rbac.authorization.k8s.io

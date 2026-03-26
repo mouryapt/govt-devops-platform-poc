@@ -1,0 +1,317 @@
+{
+  "timestamp": "2026-03-26T15:58:02.960353+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "test-svc-dev-.",
+  "environment": "dev",
+  "project": "test-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:58:34.556003+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "test-svc-dev-.",
+  "environment": "dev",
+  "project": "test-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:58:34.780816+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "gov-svc-staging-.",
+  "environment": "staging",
+  "project": "gov-svc",
+  "outcome": "success",
+  "change_record": "CR-2026-001",
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:58:35.030314+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "svc-dev-.",
+  "environment": "dev",
+  "project": "svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:58:35.396878+00:00",
+  "operator": "platform-cli",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "test-svc-dev-.",
+  "environment": "dev",
+  "project": "test-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:58:36.798612+00:00",
+  "operator": "platform-cli",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "gov-api-staging-.",
+  "environment": "staging",
+  "project": "gov-api",
+  "outcome": "success",
+  "change_record": "CR-001",
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:58:38.040030+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "govt-portal-staging-.",
+  "environment": "staging",
+  "project": "govt-portal",
+  "outcome": "success",
+  "change_record": "CR-GOVT-2026-042",
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:33.721241+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "test-svc-dev-.",
+  "environment": "dev",
+  "project": "test-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:33.843463+00:00",
+  "operator": "platform-system",
+  "action": "namespace_provision",
+  "resource_type": "kubernetes/namespace",
+  "resource_name": "test-svc-dev",
+  "environment": "dev",
+  "project": "test-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {
+    "team": "devs"
+  },
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:33.862481+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "test-svc-dev-.",
+  "environment": "dev",
+  "project": "test-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:34.002472+00:00",
+  "operator": "platform-system",
+  "action": "namespace_provision",
+  "resource_type": "kubernetes/namespace",
+  "resource_name": "test-svc-dev",
+  "environment": "dev",
+  "project": "test-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {
+    "team": "devs"
+  },
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:34.017066+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "gov-svc-staging-.",
+  "environment": "staging",
+  "project": "gov-svc",
+  "outcome": "success",
+  "change_record": "CR-2026-001",
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:34.121003+00:00",
+  "operator": "platform-system",
+  "action": "namespace_provision",
+  "resource_type": "kubernetes/namespace",
+  "resource_name": "gov-svc-staging",
+  "environment": "staging",
+  "project": "gov-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {
+    "team": "team"
+  },
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:34.155535+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "svc-dev-.",
+  "environment": "dev",
+  "project": "svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:34.293538+00:00",
+  "operator": "platform-system",
+  "action": "namespace_provision",
+  "resource_type": "kubernetes/namespace",
+  "resource_name": "svc-dev",
+  "environment": "dev",
+  "project": "svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {
+    "team": "team"
+  },
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:34.505311+00:00",
+  "operator": "platform-cli",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "test-svc-dev-.",
+  "environment": "dev",
+  "project": "test-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:34.584451+00:00",
+  "operator": "platform-cli",
+  "action": "namespace_provision",
+  "resource_type": "kubernetes/namespace",
+  "resource_name": "test-svc-dev",
+  "environment": "dev",
+  "project": "test-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {
+    "team": "be-team"
+  },
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:34.756405+00:00",
+  "operator": "platform-cli",
+  "action": "namespace_provision",
+  "resource_type": "kubernetes/namespace",
+  "resource_name": "my-svc-dev",
+  "environment": "dev",
+  "project": "my-svc",
+  "outcome": "success",
+  "change_record": null,
+  "details": {
+    "team": "devs"
+  },
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:34.924684+00:00",
+  "operator": "platform-cli",
+  "action": "namespace_provision",
+  "resource_type": "kubernetes/namespace",
+  "resource_name": "api-staging",
+  "environment": "staging",
+  "project": "api",
+  "outcome": "success",
+  "change_record": null,
+  "details": {
+    "team": "team"
+  },
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:35.287414+00:00",
+  "operator": "platform-cli",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "gov-api-staging-.",
+  "environment": "staging",
+  "project": "gov-api",
+  "outcome": "success",
+  "change_record": "CR-001",
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:35.735233+00:00",
+  "operator": "platform-cli",
+  "action": "namespace_provision",
+  "resource_type": "kubernetes/namespace",
+  "resource_name": "gov-api-staging",
+  "environment": "staging",
+  "project": "gov-api",
+  "outcome": "success",
+  "change_record": null,
+  "details": {
+    "team": "team"
+  },
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:37.202020+00:00",
+  "operator": "platform-system",
+  "action": "terraform_apply",
+  "resource_type": "aws/infrastructure",
+  "resource_name": "govt-portal-staging-.",
+  "environment": "staging",
+  "project": "govt-portal",
+  "outcome": "success",
+  "change_record": "CR-GOVT-2026-042",
+  "details": {},
+  "hostname": "LAPTOP-5OPV7HBF"
+}
+{
+  "timestamp": "2026-03-26T15:59:37.430053+00:00",
+  "operator": "platform-system",
+  "action": "namespace_provision",
+  "resource_type": "kubernetes/namespace",
+  "resource_name": "govt-portal-staging",
+  "environment": "staging",
+  "project": "govt-portal",
+  "outcome": "success",
+  "change_record": null,
+  "details": {
+    "team": "digital-team"
+  },
+  "hostname": "LAPTOP-5OPV7HBF"
+}

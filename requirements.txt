@@ -1,0 +1,8 @@
+pytest==7.4.0
+boto3==1.34.0
+moto[ec2,eks,iam,s3]==4.2.14
+kubernetes==28.1.0
+pyyaml==6.0.1
+click==8.1.7
+requests==2.31.0
+python-hcl2==4.3.2

@@ -1,0 +1,46 @@
+---
+# NetworkPolicy template — namespace isolation for decoupled services
+# Variables: ${PROJECT}, ${ENVIRONMENT}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ${PROJECT}-${ENVIRONMENT}-isolation
+  namespace: ${PROJECT}-${ENVIRONMENT}
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow traffic within same namespace
+    - from:
+        - podSelector: {}
+    # Allow traffic from ingress controller
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+    # Allow traffic from platform-system namespace (monitoring/logging)
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: platform-system
+  egress:
+    # Allow DNS
+    - ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow HTTPS egress to internet (for pulling images, external APIs)
+    - ports:
+        - protocol: TCP
+          port: 443
+    # Allow intra-namespace communication
+    - to:
+        - podSelector: {}
+    # Allow communication to platform-system (metrics scraping)
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: platform-system

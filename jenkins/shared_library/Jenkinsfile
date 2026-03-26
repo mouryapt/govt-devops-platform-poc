@@ -1,0 +1,77 @@
+@Library('govt-devops-platform') _
+
+/**
+ * Example Jenkinsfile using the govt-devops-platform shared library.
+ * Demonstrates full self-service pipeline: AMI build → infra deploy → k8s namespace → compliance check.
+ */
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'PROJECT', defaultValue: 'my-service', description: 'Project name')
+        string(name: 'TEAM', defaultValue: 'backend-team', description: 'Owning team')
+        choice(name: 'ENVIRONMENT', choices: ['dev', 'staging', 'prod'], description: 'Target environment')
+        booleanParam(name: 'REBUILD_AMI', defaultValue: false, description: 'Rebuild golden AMI from Packer template')
+        booleanParam(name: 'AUTO_APPROVE_INFRA', defaultValue: false, description: 'Auto-approve Terraform apply (dev only)')
+    }
+
+    environment {
+        AWS_REGION    = 'eu-west-2'
+        PROGRAMME     = 'government-platform'
+    }
+
+    stages {
+        stage('Build Golden AMI') {
+            when { expression { params.REBUILD_AMI == true } }
+            steps {
+                packerBuild(
+                    env: params.ENVIRONMENT,
+                    project: params.PROJECT,
+                    awsRegion: env.AWS_REGION,
+                    template: 'packer/linux_golden_ami.pkr.hcl'
+                )
+            }
+        }
+
+        stage('Deploy Infrastructure') {
+            steps {
+                terraformDeploy(
+                    module: 'vpc',
+                    env: params.ENVIRONMENT,
+                    project: params.PROJECT,
+                    autoApprove: params.AUTO_APPROVE_INFRA,
+                    vars: [golden_ami_id: env.GOLDEN_AMI_ID ?: 'ami-placeholder']
+                )
+            }
+        }
+
+        stage('Provision Kubernetes Namespace') {
+            steps {
+                kubeNamespace(
+                    project: params.PROJECT,
+                    team: params.TEAM,
+                    env: params.ENVIRONMENT
+                )
+            }
+        }
+
+        stage('Puppet Compliance Check') {
+            when { expression { params.ENVIRONMENT in ['staging', 'prod'] } }
+            steps {
+                puppetCheck(
+                    env: 'production',
+                    enforceOnDrift: params.ENVIRONMENT == 'prod'
+                )
+            }
+        }
+    }
+
+    post {
+        always {
+            echo "Pipeline complete: ${params.PROJECT}/${params.ENVIRONMENT}"
+        }
+        failure {
+            echo "Pipeline FAILED — check logs for ${params.PROJECT}/${params.ENVIRONMENT}"
+        }
+    }
+}
